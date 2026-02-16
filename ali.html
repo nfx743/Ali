@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ali · Æ · mobile portfolio</title>
+    <!-- Font Awesome (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0a0a0a;  /* deep matte black */
+            color: #ededed;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            line-height: 1.5;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+        /* custom thin scroll */
+        ::-webkit-scrollbar {
+            width: 3px;
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #8b0000;
+            border-radius: 20px;
+        }
+
+        /* ===== MOBILE FIRST LAYOUT ===== */
+        html {
+            font-size: 16px;
+        }
+
+        /* top bar: left time/date, right logo Æ (red glow) */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 1.5rem;
+            background: rgba(5, 5, 5, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 200;
+            border-bottom: 1px solid rgba(180, 0, 0, 0.3);
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            text-shadow: 0 0 8px rgba(0,0,0,0.5);
+        }
+
+        .real-time {
+            color: #f0c0c0;
+            background: rgba(100, 0, 0, 0.2);
+            padding: 0.35rem 1rem;
+            border-radius: 40px;
+            border: 1px solid #6d0f0f;
+            box-shadow: 0 0 12px rgba(200, 0, 0, 0.2);
+            font-size: 0.9rem;
+            backdrop-filter: blur(4px);
+        }
+
+        .ae-logo-top {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: #ff3a3a;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.9), 0 0 40px rgba(200, 0, 0, 0.6);
+            line-height: 1;
+            margin-top: -5px;
+            letter-spacing: -2px;
+        }
+
+        /* HERO section (full screen, but with top bar padding) */
+        .hero-screen {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 5rem 1.2rem 2rem 1.2rem; /* top padding for fixed bar */
+            background: radial-gradient(circle at 20% 30%, rgba(180, 0, 0, 0.2) 0%, transparent 60%),
+                        radial-gradient(circle at 90% 80%, rgba(150, 0, 0, 0.15) 0%, transparent 60%),
+                        #0a0a0a;
+        }
+
+        /* profile card – glassmorphism, soft shadow, mobile width */
+        .profile-card {
+            background: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-radius: 3rem;
+            padding: 2.5rem 1.8rem 2.8rem 1.8rem;
+            box-shadow: 0 30px 50px -20px rgba(255, 0, 0, 0.3), 0 0 0 1px rgba(200, 0, 0, 0.2) inset;
+            text-align: center;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+            border: 1px solid rgba(200, 40, 40, 0.2);
+        }
+
+        /* circular profile photo with Æ overlay (centered) */
+        .photo-wrapper {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.8rem auto;
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #7a2020;
+            box-shadow: 0 0 35px #b30000, 0 10px 25px black;
+            display: block;
+        }
+
+        .ae-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: rgba(255, 60, 60, 0.95);
+            text-shadow: 0 0 35px #ff0000, 0 0 70px #aa0000;
+            letter-spacing: -4px;
+            background: transparent;
+            pointer-events: none;
+            mix-blend-mode: screen;
+            line-height: 1;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #d6a0a0);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .subhead {
+            font-size: 1.4rem;
+            font-weight: 300;
+            color: #d0a0a0;
+            margin-bottom: 2.5rem;
+            padding: 0 0.2rem;
+        }
+
+        /* view more button – full width on mobile? kept as nice button */
+        .btn-view {
+            background: transparent;
+            border: 2px solid #b30000;
+            color: #ffcfcf;
+            font-size: 1.8rem;
+            font-weight: 600;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+        }
+
+        .btn-view:hover {
+            background: #8b0000;
+            color: #fff;
+            border-color: #ff4d4d;
+            box-shadow: 0 0 30px #ff3a3a;
+            transform: scale(1.02);
+        }
+
+        .btn-view::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 100, 100, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.5s, height 0.5s, opacity 0.5s;
+            opacity: 0;
+        }
+        .btn-view:active::after {
+            width: 400px;
+            height: 400px;
+            opacity: 0.3;
+            transition: 0s;
+        }
+        .btn-view span { position: relative; z-index: 2; }
+
+        /* detail page (hidden initially) */
+        .detail-page {
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.1s ease, visibility 0s 0.6s;
+            background: #0a0a0a;
+            position: relative;
+            z-index: 10;
+            padding-top: 5rem; /* space for fixed bar */
+        }
+        .detail-page.revealed {
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.7s ease 0.2s, visibility 0s 0s;
+        }
+
+        /* cinematic zoom-out on hero */
+        .hero-screen.zoom-out {
+            animation: zoomOutSlide 1.4s cubic-bezier(0.6, 0.05, 0.2, 0.99) forwards;
+            pointer-events: none;
+        }
+        @keyframes zoomOutSlide {
+            0% { opacity: 1; transform: scale(1); }
+            30% { opacity: 0.7; transform: scale(1.04) translateY(-2%); filter: blur(1px);}
+            100% { opacity: 0; transform: scale(0.9) translateY(-15%); filter: blur(6px); visibility: hidden; }
+        }
+
+        /* container for detail sections – mobile padding */
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 1.2rem 1.2rem 3rem 1.2rem;
+        }
+
+        /* section card glassmorphism, smaller radius for mobile */
+        .section-card {
+            background: rgba(22, 22, 22, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 2.2rem;
+            padding: 2rem 1.5rem;
+            margin-bottom: 2rem;
+            border: 1px solid rgba(200, 0, 0, 0.2);
+            box-shadow: 0 20px 30px -20px rgba(255, 0, 0, 0.3), 0 0 0 1px rgba(100, 0, 0, 0.3) inset;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            border-left: 6px solid #b30000;
+            padding-left: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #fff, #b5b5b5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        p {
+            font-size: 1.3rem;
+            font-weight: 300;
+            color: #ddcaca;
+        }
+
+        /* lifestyle icons grid - 2 columns on mobile */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+
+        .interest-item {
+            background: rgba(0,0,0,0.5);
+            padding: 1.5rem 0.5rem;
+            border-radius: 1.8rem;
+            border: 1px solid #4f1a1a;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 15px -10px black;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        .interest-item i {
+            font-size: 2.5rem;
+            color: #c04a4a;
+            display: block;
+            margin-bottom: 0.6rem;
+            text-shadow: 0 0 15px red;
+            transition: 0.2s;
+        }
+        .interest-item:hover {
+            transform: translateY(-5px);
+            border-color: #b30000;
+            box-shadow: 0 0 25px #b30000;
+        }
+        .interest-item:hover i { color: #ff6a6a; text-shadow: 0 0 30px red; }
+
+        /* ---------- GALLERY REPLACEMENT: "MINDSET METRICS" (unique visual) ---------- */
+        .mindset-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .mindset-item {
+            background: rgba(35, 10, 10, 0.7);
+            border-radius: 3rem;
+            padding: 1.5rem 1.8rem;
+            border: 1px solid #8b2020;
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            transition: 0.3s;
+            box-shadow: 0 8px 18px -10px #570000;
+        }
+        .mindset-item:hover {
+            border-color: #ff4f4f;
+            box-shadow: 0 0 22px #b30000;
+            transform: scale(1.01);
+        }
+        .mindset-icon {
+            font-size: 2.8rem;
+            min-width: 60px;
+            color: #cc5555;
+            text-align: center;
+            filter: drop-shadow(0 0 8px red);
+        }
+        .mindset-content h4 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #f2d2d2;
+            margin-bottom: 0.2rem;
+        }
+        .mindset-content p {
+            font-size: 1.1rem;
+            color: #bda8a8;
+        }
+
+        /* contact minimal (instagram) */
+        .contact-social {
+            display: flex;
+            justify-content: center;
+            gap: 2.5rem;
+        }
+        .social-icon {
+            font-size: 4.5rem;
+            color: #ddd;
+            transition: 0.3s;
+        }
+        .social-icon:hover {
+            color: #ff4d4d;
+            text-shadow: 0 0 40px red, 0 0 20px #b30000;
+            transform: scale(1.1);
+        }
+
+        /* scroll reveal animation (slide + fade + blur) */
+        .reveal-section {
+            opacity: 0;
+            filter: blur(10px);
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.3, 1);
+        }
+        .reveal-section.visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* parallax effect */
+        body {
+            background: #0a0a0a fixed;
+            background-image: radial-gradient(circle at 10% 30%, rgba(120, 0, 0, 0.12) 0%, transparent 45%),
+                              radial-gradient(circle at 90% 80%, rgba(160, 0, 0, 0.08) 0%, transparent 50%);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem 1rem 1.5rem;
+            color: #5a5a5a;
+            font-size: 0.9rem;
+        }
+
+        /* no gallery, no extra images */
+    </style>
+</head>
+<body>
+    <!-- fixed top bar: left real time & date, right Æ logo -->
+    <div class="top-bar">
+        <div class="real-time" id="liveTime">--:-- -- • ---</div>
+        <div class="ae-logo-top">Æ</div>
+    </div>
+
+    <!-- HERO SECTION (first screen) -->
+    <section class="hero-screen" id="hero">
+        <div class="profile-card">
+            <div class="photo-wrapper">
+                <!-- profile image with Æ overlay (as requested) -->
+                <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23222222'/><circle cx='50' cy='40' r='18' fill='%23553333'/><circle cx='50' cy='85' r='25' fill='%23111111'/><path d='M30,50 Q50,70 70,50' stroke='%23882222' stroke-width='4' fill='none' /></svg>" alt="Ali" class="profile-photo">
+                <div class="ae-overlay">Æ</div>
+            </div>
+            <h1>Ali</h1>
+            <div class="subhead">Exploring Opportunities | Building My Path</div>
+            <button class="btn-view" id="viewMoreBtn"><span>View More</span></button>
+        </div>
+    </section>
+
+    <!-- DETAIL PAGE (revealed after click) -->
+    <div class="detail-page" id="detailPage">
+        <div class="container">
+
+            <!-- ABOUT ME (mobile optimized) -->
+            <section class="section-card reveal-section" id="about">
+                <h2>About Me</h2>
+                <p style="font-size:1.3rem;">Ali is focused on self-growth, discipline, and building his future step by step. He believes in consistency, fitness, and continuous learning. No fake titles — just the real work.</p>
+            </section>
+
+            <!-- LIFESTYLE & INTERESTS (grid 2 col) -->
+            <section class="section-card reveal-section" id="lifestyle">
+                <h2>Lifestyle & Interests</h2>
+                <div class="interests-grid">
+                    <div class="interest-item"><i class="fas fa-dumbbell"></i> Gym & Fitness</div>
+                    <div class="interest-item"><i class="fas fa-brain"></i> Discipline</div>
+                    <div class="interest-item"><i class="fas fa-tshirt"></i> Fashion & Presence</div>
+                    <div class="interest-item"><i class="fas fa-compass"></i> Exploring</div>
+                </div>
+            </section>
+
+            <!-- FUTURE VISION -->
+            <section class="section-card reveal-section" id="vision">
+                <h2>Future Vision</h2>
+                <p style="font-size:1.3rem;">Currently exploring career paths and working on self-growth. Focused on building strength, mindset, and long-term success — without shortcuts.</p>
+            </section>
+
+            <!-- ✦ UNIQUE REPLACEMENT FOR GALLERY: MINDSET METRICS / DAILY DISCIPLINE ✦ -->
+            <section class="section-card reveal-section" id="mindset">
+                <h2>Mindset</h2>
+                <div class="mindset-grid">
+                    <div class="mindset-item">
+                        <div class="mindset-icon"><i class="fas fa-sun"></i></div>
+                        <div class="mindset-content">
+                            <h4>5:00 AM</h4>
+                            <p>Wake up · cold shower</p>
+                        </div>
+                    </div>
+                    <div class="mindset-item">
+                        <div class="mindset-icon"><i class="fas fa-book-open"></i></div>
+                        <div class="mindset-content">
+                            <h4>Daily reading</h4>
+                            <p>20 pages · non-fiction</p>
+                        </div>
+                    </div>
+                    <div class="mindset-item">
+                        <div class="mindset-icon"><i class="fas fa-weight-hanging"></i></div>
+                        <div class="mindset-content">
+                            <h4>Grit</h4>
+                            <p>Train hard · stay consistent</p>
+                        </div>
+                    </div>
+                    <div class="mindset-item">
+                        <div class="mindset-icon"><i class="fas fa-hourglass-half"></i></div>
+                        <div class="mindset-content">
+                            <h4>1% better</h4>
+                            <p>Every single day</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT (minimal instagram) -->
+            <section class="section-card reveal-section" id="contact">
+                <h2>Connect</h2>
+                <div class="contact-social">
+                    <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                </div>
+            </section>
+        </div>
+        <footer>© Ali / Æ · built with discipline</footer>
+    </div>
+
+    <script>
+        (function() {
+            // ----- REAL TIME CLOCK (left side) -----
+            function updateTime() {
+                const now = new Date();
+                let hours = now.getHours();
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const ampm = hours >= 12 ? 'PM' : 'AM';
+                hours = hours % 12;
+                hours = hours ? hours : 12; // 12-hour format
+                const year = now.getFullYear();
+                const month = (now.getMonth()+1).toString().padStart(2,'0');
+                const day = now.getDate().toString().padStart(2,'0');
+                const timeString = `${hours}:${minutes} ${ampm}`;
+                const dateString = `${day}/${month}/${year.toString().slice(-2)}`;
+                document.getElementById('liveTime').innerText = `${timeString} • ${dateString}`;
+            }
+            updateTime();
+            setInterval(updateTime, 1000);
+
+            // ----- VIEW MORE CINEMATIC TRANSITION (mobile) -----
+            const hero = document.getElementById('hero');
+            const detailPage = document.getElementById('detailPage');
+            const viewBtn = document.getElementById('viewMoreBtn');
+
+            viewBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                if (hero.classList.contains('zoom-out')) return;
+
+                hero.classList.add('zoom-out');
+
+                setTimeout(() => {
+                    hero.style.display = 'none';          // remove hero
+                    detailPage.classList.add('revealed');  // fade in detail page
+                    observeSections();                     // start scroll animations
+                    // slight scroll to top for clean view
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 1300);
+            });
+
+            // ----- INTERSECTION OBSERVER (scroll reveals) -----
+            const sections = document.querySelectorAll('.reveal-section');
+            function observeSections() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, { threshold: 0.15, rootMargin: '0px 0px -20px 0px' });
+
+                sections.forEach(section => observer.observe(section));
+
+                // immediate visible for any section already in view
+                setTimeout(() => {
+                    sections.forEach(s => {
+                        const rect = s.getBoundingClientRect();
+                        if (rect.top < window.innerHeight-80) s.classList.add('visible');
+                    });
+                }, 200);
+            }
+
+            // subtle parallax on background
+            window.addEventListener('scroll', function() {
+                const scrolled = window.scrollY;
+                document.body.style.backgroundPosition = `0px ${scrolled * 0.04}px`;
+            });
+
+            // if detail revealed by any chance (not needed)
+        })();
+    </script>
+</body>
+</html>
